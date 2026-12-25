@@ -2,7 +2,7 @@
 
 pkgname=classicuo-launcher-bin
 pkgver=0.1.0.20261008
-pkgrel=2
+pkgrel=3
 pkgdesc="Launcher for ClassicUO, an open-source Ultima Online client (prebuilt binary)"
 arch=('x86_64')
 url="https://www.classicuo.org/"
@@ -21,7 +21,7 @@ source=("ClassicUOLauncher::https://raw.githubusercontent.com/ClassicUO/deploy/$
         "classicuo-launcher.png")
 sha256sums=('2c17ae329001209079056deb3f4d2eda55148ebc31bf89809b6766d5faf3226d'
             '8478ec5581827675c55d07e541ed31aa291134f0d9d6671bf44be73b81a6d6ae'
-            'e7c5c9e9ca854095ab685293e51032df47468ef119ec0b2b269a83a1bbe5d0ac'
+            'b3aabdbc0b0c5e63948cf501183196542680a19c8c6b583caa5cd581a7b709aa'
             '44284cd54392e3e19002b95ac44d5dd62bd3d3fa5952c9cd9119914fd2e9afc4')
 
 package() {
@@ -31,8 +31,19 @@ package() {
   # Run a per-user copy from a writable directory via this wrapper.
   install -Dm755 "${srcdir}/classicuo-launcher.sh" "${pkgdir}/usr/bin/classicuo-launcher"
 
+  # Wayland compositors find a window's icon by matching its app_id to the
+  # desktop file name, so these names must match the launcher and game windows.
   install -Dm644 "${srcdir}/classicuo-launcher.desktop" \
-    "${pkgdir}/usr/share/applications/classicuo-launcher.desktop"
+    "${pkgdir}/usr/share/applications/ClassicUOLauncher.desktop"
+  install -Dm644 /dev/stdin \
+    "${pkgdir}/usr/share/applications/ClassicUO.bin.x86_64.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=ClassicUO
+Exec=classicuo-launcher
+Icon=classicuo-launcher
+NoDisplay=true
+EOF
   install -Dm644 "${srcdir}/classicuo-launcher.png" \
     "${pkgdir}/usr/share/icons/hicolor/256x256/apps/classicuo-launcher.png"
 }

@@ -9,4 +9,4 @@ Terminal=false
 Categories=Game;RolePlaying;
 Keywords=Ultima;Online;UO;ClassicUO;MMORPG;
 StartupNotify=true
-StartupWMClass=classicuo-launcher
+StartupWMClass=ClassicUOLauncher
